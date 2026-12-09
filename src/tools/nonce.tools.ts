@@ -233,7 +233,9 @@ Returns:
         const chain = nonceInfo
           ? {
               possibleNextNonce: nonceInfo.possible_next_nonce,
-              lastExecutedNonce: nonceInfo.last_executed_tx_nonce,
+              // v3 returns null for a fresh address (no confirmed tx yet);
+              // the snapshot uses -1 as its "none" sentinel.
+              lastExecutedNonce: nonceInfo.last_executed_tx_nonce ?? -1,
               lastMempoolNonce: nonceInfo.last_mempool_tx_nonce,
               missingNonces: nonceInfo.detected_missing_nonces ?? [],
               mempoolNonces: nonceInfo.detected_mempool_nonces ?? [],
